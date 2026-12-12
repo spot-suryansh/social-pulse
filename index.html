@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse · what your accounts posted</title>
+<meta name="theme-color" content="#c4d8fb">
+<link rel="icon" href="assets/kit/symbol-black.svg">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/spotlit-ui.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><img class="sky__clouds" src="assets/kit/cloud-sky.svg" alt=""></div>
+
+<div class="shell">
+  <aside class="side frosted" id="side" aria-label="Groups">
+    <div class="side__top">
+      <a href="#/" class="brand"><img src="assets/kit/lockup-compact-black.svg" alt="Spotlit" height="20"><span class="brand__app">Pulse</span></a>
+      <button class="btn btn--ghost btn--sm icon-only side__close" data-action="close-side" aria-label="Close menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side__foot">
+      <button class="btn btn--outline btn--block" data-action="manage">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Groups and accounts
+      </button>
+      <button class="btn btn--ghost btn--block" data-action="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Sync and settings
+      </button>
+      <p class="small side__status" id="lastRun"></p>
+    </div>
+  </aside>
+  <div class="scrim" data-action="close-side"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="btn btn--outline btn--sm icon-only menu-btn" data-action="open-side" aria-label="Open groups">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar__title">
+        <h1 class="h1" id="title">Overview</h1>
+        <p class="lead-sm" id="subtitle"></p>
+      </div>
+      <div class="seg" id="range" role="tablist" aria-label="Time range"></div>
+    </header>
+
+    <div id="banner"></div>
+    <section class="tiles" id="tiles" aria-label="Posts by platform"></section>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Platform"></div>
+      <label class="select-wrap"><span class="sr">Account</span><select class="select" id="accountFilter"></select></label>
+    </div>
+
+    <section id="feed" class="feed" aria-live="polite"></section>
+  </main>
+</div>
+
+<dialog id="manageDlg" class="dlg frosted-strong">
+  <div class="dlg__head"><h2 class="h2">Groups and accounts</h2><button class="btn btn--ghost btn--sm icon-only" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dlg__body" id="manageBody"></div>
+</dialog>
+
+<dialog id="settingsDlg" class="dlg frosted-strong">
+  <div class="dlg__head"><h2 class="h2">Sync and settings</h2><button class="btn btn--ghost btn--sm icon-only" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dlg__body" id="settingsBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900">
+  <title>Spotlit cloud sky</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4D8FB"/>
+      <stop offset="0.48" stop-color="#DDD6F8"/>
+      <stop offset="1" stop-color="#F6DEF0"/>
+    </linearGradient>
+    <radialGradient id="light-top-left" cx="0.12" cy="0.08" r="1" gradientTransform="translate(0.12 0.08) scale(0.6 0.5) translate(-0.12 -0.08)">
+      <stop offset="0" stop-color="#C4D8FB"/>
+      <stop offset="0.7" stop-color="#C4D8FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light-right" cx="0.92" cy="0.3" r="1" gradientTransform="translate(0.92 0.3) scale(0.55 0.55) translate(-0.92 -0.3)">
+      <stop offset="0" stop-color="#DDD6F8"/>
+      <stop offset="0.7" stop-color="#DDD6F8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="50%" cy="42%" r="24%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.78" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="billow" x="-20%" y="-40%" width="140%" height="180%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="4" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="150" xChannelSelector="R" yChannelSelector="G" result="billow"/>
+      <feGaussianBlur in="billow" stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sky)"/>
+  <rect width="100%" height="100%" fill="url(#light-right)"/>
+  <rect width="100%" height="100%" fill="url(#light-top-left)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  <svg x="-8%" width="116%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" overflow="visible">
+    <g class="drift" filter="url(#billow)">
+      <ellipse cx="120" cy="860" rx="420" ry="170" fill="#FFFFFF" opacity="0.95"/>
+      <ellipse cx="520" cy="900" rx="460" ry="190" fill="#FFFFFF" opacity="1"/>
+      <ellipse cx="980" cy="880" rx="480" ry="180" fill="#FFFFFF" opacity="0.95"/>
+      <ellipse cx="1380" cy="850" rx="420" ry="190" fill="#FFFFFF" opacity="0.95"/>
+      <ellipse cx="300" cy="760" rx="300" ry="120" fill="#F8D6EE" opacity="0.7"/>
+      <ellipse cx="1160" cy="740" rx="320" ry="120" fill="#CDDEFD" opacity="0.6"/>
+      <ellipse cx="760" cy="790" rx="280" ry="100" fill="#FFFFFF" opacity="0.85"/>
+      <ellipse cx="-40" cy="640" rx="260" ry="90" fill="#FFFFFF" opacity="0.7"/>
+      <ellipse cx="1500" cy="620" rx="260" ry="95" fill="#F8D6EE" opacity="0.55"/>
+      <ellipse cx="1240" cy="210" rx="200" ry="46" fill="#FFFFFF" opacity="0.45"/>
+      <ellipse cx="180" cy="260" rx="180" ry="40" fill="#FFFFFF" opacity="0.4"/>
+    </g>
+  </svg>
+  <rect width="100%" height="100%" fill="url(#haze)"/>
+</svg>

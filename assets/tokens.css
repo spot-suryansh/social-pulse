@@ -1,0 +1,80 @@
+/* Spotlit design tokens, taken from the app (app/globals.css). Light is the default; add class="dark" for dark. */
+
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/Poppins-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("fonts/Poppins-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("fonts/Poppins-SemiBold.ttf") format("truetype"); }
+
+:root {
+  /* type */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* surfaces and ink */
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --primary: #171717;            /* the main button: ink on canvas */
+  --primary-foreground: #fafafa;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f4;
+  --muted-foreground: #525252;
+  --accent: #f0f0f0;
+  --border: #e5e5e5;
+  --input: #8a8a8a;              /* edge of an input, select or checkbox */
+  --ring: #b4b4b4;               /* focus ring */
+
+  /* status */
+  --destructive: oklch(0.52 0.19 27);   /* about #c0392b */
+  --success: oklch(0.48 0.12 150);      /* about #2e7d4f */
+  --warning: oklch(0.5 0.11 60);        /* about #8a5a1a */
+  --info: #3a578e;                      /* the one brand blue */
+
+  /* charts */
+  --chart-1: #3a578e; --chart-2: #525252; --chart-3: #7088b8; --chart-4: #a3a3a3; --chart-5: #2f4a7a; --chart-6: #d4d4d4;
+
+  /* the cloud sky behind sign-up, payment, welcome and onboarding */
+  --sky-top: #c4d8fb;
+  --sky-mid: #ddd6f8;
+  --sky-bottom: #f6def0;
+  --cloud: #ffffff;
+  --cloud-pink: #f8d6ee;
+  --cloud-blue: #cddefd;
+  --sky-glow: rgb(255 255 255 / 0.45);
+
+  /* the orb */
+  --orb-eyes: #162039;
+
+  /* shape */
+  --radius-control: 4px;   /* buttons */
+  --radius-input: 4px;
+  --radius-card: 6px;
+  --radius-tile: 7px;
+  --radius-lg: 8px;        /* the frosted cards and fields on the sky pages */
+
+  /* motion */
+  --ease-spotlit: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-page: 400ms;
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #fafafa;
+  --card: #222222;
+  --card-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #fafafa;
+  --muted: #1d1d1d;
+  --muted-foreground: #b0b0b0;
+  --accent: #2a2a2a;
+  --border: #2e2e2e;
+  --input: #737373;
+  --ring: #575757;
+  --destructive: oklch(0.705 0.175 22);
+  --success: oklch(0.72 0.16 150);
+}
